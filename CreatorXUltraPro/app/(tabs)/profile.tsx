@@ -45,6 +45,11 @@ export default function ProfileScreen() {
     router.push('/monetization');
   };
 
+  const handleDownloadApk = async () => {
+    await medium();
+    router.push('/download');
+  };
+
   const renderVideo = ({ item, index }: { item: any; index: number }) => (
     <Pressable style={styles.videoGridItem} onPress={() => handleVideoPress(item.id)}>
       <Image source={{ uri: item.thumbnail }} style={styles.videoThumbnail} />
@@ -100,6 +105,24 @@ export default function ProfileScreen() {
             <Text style={styles.monButtonText}>💰 Monetization</Text>
           </Pressable>
         </View>
+
+        <Pressable style={styles.apkBanner} onPress={handleDownloadApk}>
+          <LinearGradient
+            colors={['#FFDE78', '#F4B840', '#B47818']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.apkBannerGradient}
+          >
+            <Image
+              source={require('../../assets/images/icon.png')}
+              style={styles.apkBannerLogo}
+            />
+            <View style={styles.apkBannerTextWrap}>
+              <Text style={styles.apkBannerTitle}>GoFolio · Max Level</Text>
+              <Text style={styles.apkBannerSub}>Download signed Android APK →</Text>
+            </View>
+          </LinearGradient>
+        </Pressable>
       </View>
 
       {/* Analytics Preview */}
@@ -208,4 +231,25 @@ const styles = StyleSheet.create({
   menuItemDark: { backgroundColor: '#1C1C1E' },
   menuIcon: { fontSize: 20, marginRight: 16 },
   menuText: { fontSize: 16, color: '#000000' },
+  apkBanner: {
+    marginTop: 18,
+    alignSelf: 'stretch',
+    marginHorizontal: 20,
+    borderRadius: 16,
+    overflow: 'hidden',
+    elevation: 6,
+    shadowColor: '#F4B840',
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  apkBannerGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 14,
+  },
+  apkBannerLogo: { width: 48, height: 48, borderRadius: 12, marginRight: 14 },
+  apkBannerTextWrap: { flex: 1 },
+  apkBannerTitle: { fontSize: 16, fontWeight: '900', color: '#080C20', letterSpacing: 0.3 },
+  apkBannerSub: { fontSize: 13, color: '#080C20', opacity: 0.8, marginTop: 2, fontWeight: '600' },
 });

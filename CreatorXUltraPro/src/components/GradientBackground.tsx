@@ -20,7 +20,7 @@ export const GradientBackground: React.FC<GradientBackgroundProps> = ({
   const { isDark } = useDarkMode();
   const colors = isDark 
     ? [gradients[0] + '40', gradients[1] + '20', 'transparent']
-    : [gradients[0], [gradients[1], 'transparent'];
+    : [gradients[0], gradients[1], 'transparent'];
 
   return (
     <LinearGradient

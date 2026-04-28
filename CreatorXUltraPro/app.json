@@ -1,19 +1,21 @@
 {
   "expo": {
-    "name": "CreatorXUltraPro",
-    "slug": "CreatorXUltraPro",
+    "name": "GoFolio",
+    "slug": "gofolio",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "creatorxultrapro",
+    "scheme": "gofolio",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gofolio.app"
     },
     "android": {
+      "package": "com.gofolio.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#080C20",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -31,11 +33,11 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#080C20",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#080C20"
           }
         }
       ]
@@ -43,6 +45,10 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "apkDownloadUrl": "https://gofile.io/d/FdKXjM",
+      "apkVersion": "1.0.0"
     }
   }
 }
