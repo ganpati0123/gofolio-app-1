@@ -122,9 +122,15 @@ export default function FeedScreen() {
         }
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={[styles.headerTitle, isDark && styles.textDark]}>
-             CreatorX Ultra Pro
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Image
+                source={require('../../assets/images/icon.png')}
+                style={{ width: 28, height: 28, borderRadius: 8, marginRight: 8 }}
+              />
+              <Text style={[styles.headerTitle, isDark && styles.textDark]}>
+                GoFolio
+              </Text>
+            </View>
             <Pressable onPress={handleAIClick}>
               <Text style={styles.aiButton}>🤖 AI</Text>
             </Pressable>
